@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統神跨年 2027 🎆</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5 url('background_2027.jpg') center center / cover no-repeat;
+    color: #222;
+    font-family: "Ma Shan Zheng", cursive;
+    overflow: hidden;
+    height: 100vh;
+    cursor: url('chibi_normal.png') 24 24, auto;
+  }
+  #top-text {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #fff;
+    z-index: 20;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    font-family: "Ma Shan Zheng", "Zhi Mang Xing", cursive;
+  }
+  #countdown {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  #timer {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(255,255,255,0.9), 0 0 25px #ff6b9d;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  #label {
+    font-size: 1.4rem;
+    margin-top: 6px;
+    opacity: 0.95;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  }
+  #newyear {
+    display: none;
+    font-size: 4.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 25px gold, 0 0 50px #ff4757;
+    animation: pulse 1s infinite;
+    color: #c0392b;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  #wish-box {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.45);
+    padding: 12px 18px;
+    border-radius: 40px;
+  }
+  #name-input, #wish-input {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 24px;
+    outline: none;
+    background: rgba(255,255,255,0.92);
+    color: #222;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+  #name-input { width: 110px; }
+  #wish-input { width: 340px; }
+  #color-picker {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+  }
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+  }
+  #wish-input {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: 2px solid #ddd;
+    border-radius: 30px;
+    width: 100%;
+    outline: none;
+    background: rgba(255,255,255,0.85);
+    color: #222;
+  }
+  #volume-control {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    z-index: 50;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+  }
+  #volume-control label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #volume-control input[type="range"] {
+    width: 90px;
+    accent-color: #ff6b9d;
+  }
+  #photo-btns {
+    position: absolute;
+    top: 28%;
+    left: 0;
+    right: 0;
+    height: 44%;
+    display: flex;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .photo-btn {
+    flex: 1;
+    height: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .photo-btn:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  #punch-game {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    z-index: 25;
+    text-align: center;
+    user-select: none;
+  }
+  #toyz-sprite {
+    width: 90px;
+    height: 90px;
+    background: url('toyz_normal.png') center/cover no-repeat;
+    border-radius: 10px;
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="24" font-size="24">👊</text></svg>') 16 16, pointer;
+    transition: transform 0.1s;
+  }
+  #toyz-sprite.shake {
+    animation: hitShake 0.3s ease;
+  }
+  @keyframes hitShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px) rotate(-3deg); }
+    40% { transform: translateX(8px) rotate(3deg); }
+    60% { transform: translateX(-6px) rotate(-2deg); }
+    80% { transform: translateX(6px) rotate(2deg); }
+  }
+  #hp-bar {
+    width: 120px;
+    height: 12px;
+    background: #333;
+    border-radius: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  #hp-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff6b9d);
+    transition: width 0.2s;
+  }
+  #ko-count {
+    font-size: 0.8rem;
+    color: #fff;
+    margin-top: 4px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .punch-fx {
+    position: absolute;
+    font-size: 2.5rem;
+    pointer-events: none;
+    animation: punchPop 0.4s ease-out forwards;
+  }
+  @keyframes punchPop {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.8) translateY(-20px); opacity: 0; }
+  }
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+  }
+  #danmaku-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 12;
+    overflow: hidden;
+  }
+  .danmaku {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    animation: fly 18s linear forwards;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+  @keyframes fly {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    height: 60px;
+    overflow: hidden;
+    z-index: 12;
+    pointer-events: none;
+  }
+  #marquee {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll 30s linear infinite;
+    font-size: 1.6rem;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+  }
+  @keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .marquee-item {
+    margin-right: 80px;
+  }
+    position: absolute;
+    bottom: 120px;
+    left: 40px;
+    right: 40px;
+    max-height: 150px;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.75);
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+    z-index: 15;
+  }
+  .msg { margin: 4px 0; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="photo-btns">
+  <button class="photo-btn" onclick="playSfx('sfx1.mp3')" title="第一張"></button>
+  <button class="photo-btn" onclick="playSfx('sfx2.mp3')" title="第二張"></button>
+  <button class="photo-btn" onclick="playSfx('sfx3.mp3')" title="第三張"></button>
+  <button class="photo-btn" onclick="playSfx('sfx4.mp3')" title="第四張"></button>
+</div>
+<audio id="sfx-player"></audio>
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+<div id="top-text">祝各位友善群的朋友們:</div>
+<div id="volume-control">
+  <label>背景音樂 <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.5"></label>
+  <label>音效 <input type="range" id="sfx-volume" min="0" max="1" step="0.05" value="0.7"></label>
+  <button id="play-btn" onclick="startMusic()" style="margin-top:8px;padding:8px 16px;border:none;border-radius:8px;background:#ff6b9d;color:#fff;cursor:pointer;font-size:1rem;font-weight:bold;">▶ 開始音樂</button>
+  <div id="music-status" style="font-size:0.75rem;opacity:0.8;margin-top:4px;">尚未播放</div>
+  <script>
+  function startMusic() {
+    var bgm = document.getElementById('bgm');
+    var status = document.getElementById('music-status');
+    var btn = document.getElementById('play-btn');
+    if (!bgm) return;
+    if (bgm.paused) {
+      bgm.volume = parseFloat(document.getElementById('bgm-volume').value) || 0.5;
+      bgm.play().then(function() {
+        btn.textContent = '⏸ 暫停音樂';
+        if (status) status.textContent = '播放中';
+      }).catch(function() {
+        if (status) status.textContent = '播放失敗';
+      });
+    } else {
+      bgm.pause();
+      btn.textContent = '▶ 開始音樂';
+      if (status) status.textContent = '已暫停';
+    }
+  }
+  </script>
+</div>
+<div id="hint" style="display:none;">點擊螢幕任意處發射煙火 🎆</div>
+<div id="countdown">
+  <div id="timer">--:--:--</div>
+  <div id="label">距離 2027 新年快樂</div>
+  <div id="newyear">新年快樂！</div>
+</div>
+<div id="danmaku-layer"></div>
+<div id="punch-game">
+  <div id="toyz-sprite" onclick="punchToyz()"></div>
+  <div id="hp-bar"><div id="hp-fill"></div></div>
+  <div id="hp-text">HP: 100</div>
+  <div id="ko-count">擊倒: 0</div>
+</div>
+<div id="wish-box">
+  <input id="name-input" type="text" placeholder="你的名字" maxlength="12">
+  <input id="color-picker" type="color" value="#ff6b9d" title="名稱顏色">
+  <input id="wish-input" type="text" placeholder="有什麼屁話要對群友說，留個言吧" maxlength="40">
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyB9_yaGVLSA6IvZVB9Ym9pSOdubdHGN9kA",
+  authDomain: "newyear-2027-2c12f.firebaseapp.com",
+  databaseURL: "https://newyear-2027-2c12f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "newyear-2027-2c12f",
+  storageBucket: "newyear-2027-2c12f.firebasestorage.app",
+  messagingSenderId: "115302479794",
+  appId: "1:115302479794:web:28c3f0b93c07f739a656ab"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+let koCount = 0;
+
+// ===== 擊倒計數（Firebase）=====
+function loadKoCount() {
+  db.ref('koCount').on('value', (snap) => {
+    koCount = snap.val() || 0;
+    updateKoDisplay();
+  });
+}
+
+function addKoCount() {
+  db.ref('koCount').transaction((current) => (current || 0) + 1);
+}
+
+function updateKoDisplay() {
+  const el = document.getElementById('ko-count');
+  if (el) el.textContent = '擊倒: ' + koCount;
+}
+
+loadKoCount();
+
+function playPunchSound() {
+  try {
+    const actx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = actx.createOscillator();
+    const gain = actx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(180, actx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(60, actx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.3, actx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, actx.currentTime + 0.15);
+    osc.connect(gain);
+    gain.connect(actx.destination);
+    osc.start();
+    osc.stop(actx.currentTime + 0.15);
+  } catch(e) {}
+}
+
+let toyzHp = 100;
+let punchAudioPlaying = false;
+let currentPunchAudio = null;
+
+function punchToyz() {
+  if (toyzHp <= 0) return;
+  toyzHp = Math.max(0, toyzHp - 10);
+  const fill = document.getElementById('hp-fill');
+  const text = document.getElementById('hp-text');
+  const sprite = document.getElementById('toyz-sprite');
+  if (fill) fill.style.width = toyzHp + '%';
+  if (text) text.textContent = 'HP: ' + toyzHp;
+
+  if (sprite) {
+    sprite.classList.remove('shake');
+    void sprite.offsetWidth;
+    sprite.classList.add('shake');
+  }
+
+  if (!punchAudioPlaying) {
+    punchAudioPlaying = true;
+    currentPunchAudio = new Audio('punch_sfx.mp3');
+    currentPunchAudio.volume = parseFloat(document.getElementById('sfx-volume')?.value || 0.7);
+    currentPunchAudio.play().catch(() => {});
+    currentPunchAudio.onended = () => { punchAudioPlaying = false; currentPunchAudio = null; };
+    setTimeout(() => { punchAudioPlaying = false; }, 5000);
+  }
+
+  const fx = document.createElement('div');
+  fx.className = 'punch-fx';
+  fx.textContent = '👊';
+  fx.style.left = '10px';
+  fx.style.bottom = '60px';
+  const game = document.getElementById('punch-game');
+  if (game) game.appendChild(fx);
+  setTimeout(() => fx.remove(), 400);
+
+  if (toyzHp <= 0) {
+    if (text) text.textContent = 'KO!';
+    addKoCount();
+    if (sprite) {
+      sprite.style.filter = 'grayscale(1)';
+      setTimeout(() => {
+        sprite.style.backgroundImage = "url('toyz_hurt.png')";
+        sprite.style.filter = 'grayscale(1)';
+      }, 500);
+    }
+    setTimeout(() => {
+      toyzHp = 100;
+      if (fill) fill.style.width = '100%';
+      if (text) text.textContent = 'HP: 100';
+      if (sprite) {
+        sprite.style.backgroundImage = "url('toyz_normal.png')";
+        sprite.style.filter = 'none';
+      }
+    }, 5000);
+  }
+}
+
+function playSfx(file) {
+  const player = document.getElementById('sfx-player');
+  const volSlider = document.getElementById('sfx-volume');
+  if (!player) return;
+  player.src = file;
+  player.volume = volSlider ? parseFloat(volSlider.value) : 0.7;
+  player.play().catch(() => {});
+}
+
+// 音效音量即時調整
+document.getElementById('sfx-volume').addEventListener('input', function() {
+  const player = document.getElementById('sfx-player');
+  if (player) player.volume = parseFloat(this.value);
+});
+
+// 音樂控制已由上方按鈕的 startMusic 處理
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let width, height;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const fireworks = [];
+const particles = [];
+const wishes = [];
+
+class Firework {
+  constructor(x, y, targetY) {
+    this.x = x;
+    this.y = y;
+    this.targetY = targetY;
+    this.speed = 7 + Math.random() * 4;
+    this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+    this.alive = true;
+  }
+  update() {
+    this.y -= this.speed;
+    if (this.y <= this.targetY) {
+      this.alive = false;
+      this.explode();
+    }
+  }
+  explode() {
+    const count = 70 + Math.floor(Math.random() * 30);
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle(this.x, this.y, this.color));
+    }
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1.5 + Math.random() * 5;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+    this.alpha = 1;
+    this.decay = 0.012 + Math.random() * 0.012;
+    this.size = 2 + Math.random() * 2;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.04;
+    this.alpha -= this.decay;
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class Wish {
+  constructor(text, x, y) {
+    this.text = text;
+    this.x = x;
+    this.y = y;
+    this.alpha = 1;
+    this.vy = -1;
+  }
+  update() {
+    this.y += this.vy;
+    this.alpha -= 0.007;
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 20px "Microsoft JhengHei"';
+    ctx.textAlign = 'center';
+    ctx.fillText(this.text, this.x, this.y);
+    ctx.globalAlpha = 1;
+  }
+}
+
+function launchFirework(x, y) {
+  const targetY = 100 + Math.random() * (height * 0.35);
+  fireworks.push(new Firework(x, height, targetY));
+}
+
+canvas.addEventListener('click', (e) => {
+  launchFirework(e.clientX, e.clientY);
+});
+
+setInterval(() => {
+  if (Math.random() < 0.25) {
+    launchFirework(Math.random() * width, 0);
+  }
+}, 900);
+
+// 本機留言（localStorage）
+const danmakuLayer = document.getElementById('danmaku-layer');
+const nameInput = document.getElementById('name-input');
+const wishInput = document.getElementById('wish-input');
+const colorPicker = document.getElementById('color-picker');
+
+function spawnDanmaku(name, msg, color) {
+  if (!danmakuLayer) return;
+  const el = document.createElement('div');
+  el.className = 'danmaku';
+  el.innerHTML = `<span style="color:${color || '#fff'};font-weight:bold;">${name}</span>: ${msg}`;
+  el.style.top = (15 + Math.random() * 60) + '%';
+  el.style.animationDuration = (16 + Math.random() * 8) + 's';
+  danmakuLayer.appendChild(el);
+  setTimeout(() => el.remove(), 16000);
+}
+
+// 清掉舊的測試留言（只執行一次）
+if (!localStorage.getItem('ny_cleared')) {
+  localStorage.removeItem('ny_messages');
+  localStorage.setItem('ny_cleared', '1');
+}
+
+function loadDanmaku() {
+  db.ref('messages').on('child_added', (snap) => {
+    const m = snap.val();
+    if (m && m.name && m.msg) {
+      spawnDanmaku(m.name, m.msg, m.color);
+    }
+  });
+}
+loadDanmaku();
+
+wishInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && wishInput.value.trim()) {
+    const name = nameInput.value.trim() || '匿名';
+    const msg = wishInput.value.trim();
+    const color = colorPicker.value;
+    // 先本機顯示
+    spawnDanmaku(name, msg, color);
+    // 再寫入 Firebase
+    db.ref('messages').push({ name, msg, color, time: Date.now() }).catch(err => {
+      console.log('Firebase 寫入失敗（可能是規則未開放）', err);
+    });
+    wishInput.value = '';
+  }
+});
+
+function updateCountdown() {
+  const now = new Date();
+  let nextYear = now.getFullYear();
+  if (now.getMonth() > 0 || (now.getMonth() === 0 && now.getDate() > 1)) {
+    nextYear += 1;
+  }
+  const newYear = new Date(nextYear, 0, 1, 0, 0, 0);
+  if (now >= newYear) {
+    newYear.setFullYear(newYear.getFullYear() + 1);
+  }
+
+  const diff = newYear - now;
+  if (diff <= 0) {
+    document.getElementById('timer').style.display = 'none';
+    document.getElementById('label').style.display = 'none';
+    document.getElementById('newyear').style.display = 'block';
+    if (Math.random() < 0.5) launchFirework(Math.random() * width, 0);
+    return;
+  }
+
+  const hours = Math.floor(diff / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  document.getElementById('timer').textContent = 
+    `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// 背景音樂與音效音量
+const bgm = document.getElementById('bgm');
+const bgmVol = document.getElementById('bgm-volume');
+const sfxVol = document.getElementById('sfx-volume');
+let sfxVolume = 0.7;
+let musicStarted = false;
+
+function tryPlayBgm() {
+  if (musicStarted) return;
+  bgm.volume = parseFloat(bgmVol.value);
+  bgm.play().then(() => {
+    musicStarted = true;
+  }).catch(() => {});
+}
+
+bgmVol.addEventListener('input', () => {
+  bgm.volume = parseFloat(bgmVol.value);
+});
+sfxVol.addEventListener('input', () => {
+  sfxVolume = parseFloat(sfxVol.value);
+  if (currentPunchAudio) currentPunchAudio.volume = sfxVolume;
+  const sfxPlayer = document.getElementById('sfx-player');
+  if (sfxPlayer) sfxPlayer.volume = sfxVolume;
+});
+
+const playBtn = document.getElementById('play-btn');
+const musicStatus = document.getElementById('music-status');
+if (playBtn) {
+  playBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    bgm.volume = parseFloat(bgmVol.value);
+    bgm.play().then(() => {
+      playBtn.textContent = '音樂播放中';
+      if (musicStatus) musicStatus.textContent = '播放中';
+      musicStarted = true;
+    }).catch((err) => {
+      playBtn.textContent = '播放失敗';
+      if (musicStatus) musicStatus.textContent = '失敗：請確認 bgm.mp3 在同一資料夾';
+      console.error(err);
+    });
+  });
+}
+
+// 不再用全域點擊自動播放，避免干擾暫停
+// document.addEventListener('click', ...);
+
+// 游標兩幀切換（原表情 ↔ 笑臉）
+let cursorFrame = 0;
+const cursorImages = ['chibi_normal.png', 'chibi_smile.png'];
+setInterval(() => {
+  cursorFrame = 1 - cursorFrame;
+  document.body.style.cursor = `url('${cursorImages[cursorFrame]}') 24 24, auto`;
+}, 400);
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  fireworks.forEach((fw, i) => {
+    fw.update();
+    fw.draw();
+    if (!fw.alive) fireworks.splice(i, 1);
+  });
+
+  particles.forEach((p, i) => {
+    p.update();
+    p.draw();
+    if (p.alpha <= 0) particles.splice(i, 1);
+  });
+
+  wishes.forEach((w, i) => {
+    w.update();
+    w.draw();
+    if (w.alpha <= 0) wishes.splice(i, 1);
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
